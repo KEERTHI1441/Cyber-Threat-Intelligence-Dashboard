@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h5>Total IOCs</h5>
+      <h2>{{ total }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h5>High Risk (>=80)</h5>
+      <h2>{{ high }}</h2>
+    </div>
+  </div>
+</div>
+<h3>Recent IOCs</h3>
+<table class="table table-striped">
+  <thead><tr><th>Type</th><th>Value</th><th>Score</th><th>Last Seen</th></tr></thead>
+  <tbody>
+    {% for r in recent %}
+      <tr>
+        <td>{{ r.type }}</td>
+        <td>{{ r.value }}</td>
+        <td>{{ r.score }}</td>
+        <td>{{ r.last_seen }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>IOC Lookup</h1>
+<form method="post" class="mb-3">
+  <div class="input-group">
+    <input class="form-control" name="ioc" placeholder="Enter IP or domain" value="{{ ioc or '' }}">
+    <button class="btn btn-primary" type="submit">Lookup</button>
+  </div>
+</form>
+{% if ioc %}
+<h3>Results for {{ ioc }}</h3>
+<div class="row">
+  <div class="col-md-6">
+    <h5>Aggregate score: {{ results.score }}</h5>
+    <div class="card">
+      <div class="card-body">
+        <pre>{{ results | tojson(indent=2) }}</pre>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <h5>Source Details</h5>
+    <ul>
+      {% for k,v in results.items() %}
+        <li><strong>{{ k }}</strong>: {{ v }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+Static assets folder (Chart.js is loaded via CDN in base.html).
